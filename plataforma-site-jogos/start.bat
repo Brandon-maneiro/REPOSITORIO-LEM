@@ -1,6 +1,9 @@
 @ECHO OFF
 SET count=0
 
+npm install node
+node install -y express
+
 :: Verifica cmd's abertos procurando pelo titulo EXATO 'Servidor Node - Jogos LEM'.
 tasklist /V /FI "IMAGENAME eq cmd.exe" | find /I "Servidor Node - Jogos LEM" >NUL
 TITLE Servidor Node - Jogos LEM
