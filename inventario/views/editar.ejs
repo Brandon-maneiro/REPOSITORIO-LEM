@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link href="../css/main.css" rel="stylesheet">
+    <script src="../scripts/inv.js" defer></script>
+    <title>LEM</title>
+</head>
+<body>
+    <header>
+        <a href="/"><img src="../images/LEM 2.png"></a>
+        <h2>Laboratório de Ensino de Matemática</h2>
+    </header>
+
+    <main id="inv">
+        <form action="/editItem" method="post">
+            <div>                
+                <div>
+                    <input id="material" type="radio" checked="true" name="material" value="<%= item[0] %>" style="display: none">
+                    <label for="nome">Nome</label>
+                    <input type="text" placeholder="Digite o nome do item" id="nome" name="nome">
+
+                    <label for="quantidade">Quantidade</label>
+                    <input type="number" id="quantidade" name="quantidade" min="1">
+
+                    <label for="conteudo">Conteúdo</label>
+                    <textarea placeholder="Digite o conteúdo do jogo" id="conteudo" name="conteudo"></textarea>
+                </div>
+                <div id="divImg">                    
+                    <label for="imagem">Imagem</label>
+                    <label id="foto">
+                        <img src="../images/img.png" id="img" name="img">
+                        <input type="file" id="imagem" name="imagem">                        
+                    </label>
+                </div>
+            </div>
+
+            <div>
+                <div>
+                    <label for="descricao">Descrição</label>
+                    <textarea placeholder="Digite a descrição do item" id="descricao" name="descricao"></textarea>                    
+                </div>
+                <div>
+                    <label for="anotacoes">Anotações</label>
+                    <textarea placeholder="Digite as anotações do item" id="anotacoes" name="anotacoes"></textarea>
+                </div>
+            </div>
+
+            <div id="enviar">
+                <a href="/visualizar"><input class="btn" type="button" value="Voltar"></a>
+                <input class="btn" type="reset" value="Limpar">
+                <input class="btn" type="submit" value="Editar">                
+            </div>
+
+        </form>
+
+    </main>
+
+    <script>
+
+        document.getElementById('nome').value = '<%= item[0] %>'
+        document.getElementById('quantidade').value = '<%= item[1] %>'
+        document.getElementById('descricao').value = '<%= item[3] %>'
+        document.getElementById('conteudo').value = '<%= item[4] %>'
+        document.getElementById('anotacoes').value = '<%= item[5] %>'
+
+    </script>
+
+    <aside>
+        <img src="../images/IFRS-vertical.jpg">
+
+        <div id="links">
+            <ul>
+                <li><a href="/inventario">Adicionar Item</a></li>
+                <li><a href="/visualizar">Visualizar Itens</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <footer>
+        <div>
+            Instituto Federal do Rio Grande do Sul – Campus Restinga
+        </div>
+    </footer>
+</body>
+</html>

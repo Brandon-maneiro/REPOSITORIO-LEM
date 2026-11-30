@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link href="../css/main.css" rel="stylesheet">
+    <script src="../scripts/vis.js" defer></script>
+    <title>LEM</title>
+</head>
+<body>
+    <header>
+        <a href="/"><img src="../images/LEM 2.png"></a>
+        <h2>Laboratório de Ensino de Matemática</h2>
+    </header>
+
+    <main id="visu">
+        <div>
+            <div>
+                <label for="pesquisa">Pesquisar</label>
+                <input type="text">
+
+                <input type="button" class="btn"  value="Filtrar">
+            </div>
+            <form method="post" action="/editar">
+            <table>
+                <thead>
+                    <tr>
+                        <th id="id">ID</th>
+                        <th colspan="2" id="nome">Nome</th>
+                        <th colspan="2">Quantidade</th>
+                        <th id="mais"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% for (i of novaLista){ %>
+                    <tr>
+                        <td style="text-align: center;"><%= novaLista.indexOf(i) + 1%></td>
+                        <td colspan="2" id="abc"><%= i[0] %></td>
+                        <td colspan="2" id="qtd"><%= i[1]%></td>
+                        <td style="text-align: center;"><img src="../images/triangulo-vazio.png" class="maisButton"></td>
+                    </tr>
+                    <tr class="maisDiv">
+                        <td></td>                        
+                        <td><div><p>Descrição:</p><%= i[3] %></div></td>
+                        <td><div><p>Anotações:</p><%= i[5] %></div></td>
+                        <td><div><p>Conteúdo:</p><%= i[4] %></div></td>
+                        <td><div><p>Imagem:</p><%= i[2] %></div></td>
+                        <td id="sel"><input type="radio" name="select" value="<%= novaLista.indexOf(i)%>"></td>                       
+                    </tr>
+                    <% } %>
+                </tbody>                
+            </table>
+            <button class="btn" type="submit" name="action" value="editar">Editar</button><button class="btn" type="submit" name="action" value="remover" onclick="return confirm('Tem certeza que deseja REMOVER?')">Remover</button>
+            </form>
+        </div>
+    </main>
+
+    <aside>
+        <img src="../images/IFRS-vertical.jpg">
+
+        <div id="links">
+            <ul>
+                <li><a href="/inventario">Adicionar Item</a></li>
+                <li><a href="/visualizar">Visualizar Itens</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <footer>
+        <div>
+            Instituto Federal do Rio Grande do Sul – Campus Restinga
+        </div>
+    </footer>
+    
+
+</body>
+</html>
