@@ -217,19 +217,11 @@ const forms = multer();
 // MODULO QUE PEGA OS DADOS DOS FORMULARIOS
 const bodyParser = require('body-parser');
 
-// MODULO QUE FAZ CONEXÃO COM MYSQL
-const mysql = require('mysql');
-
 // MODULO QUE MODIFICA ARQUIVOS
 const fs = require('fs');
 
-// CRIAÇÃO DA CONEXÃO MYSQL
-const conexao = mysql.createConnection({
-    host: "localhost",
-    user: "root",
-    password: "",
-    database: "jogosdolem"
-});
+// CONEXÃO COM O BANCO DE DADOS LOCAL (BETTER-SQLITE3 VIA db.js)
+const conexao = require('./db.js');
 conexao.connect(function (err) {
     if (err) throw err;
     console.log("Banco de Dados Conectado");
@@ -588,7 +580,7 @@ app.get('/rank-questionario/:quizId', (req, res) => {
     q.getQuiz(conexao, quizId, (quiz) => {
         p.usuario.listar(conexao, (usuarios) => {
             p.getPontuacaoDoQuiz(conexao, quizId, (pontuacoes) => {
-                res.render('ranks/questionarios', {pontuacoes, usuarios, quiz},);
+                res.render('ranks/questionarios', {pontuacoes, usuarios, quiz});
             });
         });
     })
@@ -909,4 +901,3 @@ for (const pergunta in perguntasJSON){
     })   
 }
 */
-
