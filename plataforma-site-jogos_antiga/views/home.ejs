@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <%- include('templates/head.html')%>
+</head>
+
+<body>
+    <%- include('templates/header.html') %>
+    <style>
+        #info a:nth-child(1){
+            background-color: var(--secondary-color);
+            position: relative;
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                width: 100%;
+                height: 0.4vh;
+                background-color: var(--fourth-color);
+            }
+        }
+    </style>
+
+        <main>
+
+            <div id="banner">
+                <div id="titulo">JOGOS DO LEM</div>
+                <div id="texto">Crie e divirta-se em diferentes jogos que irão testar sua capacidade e raciocínio lógico</div>
+                <a href="/criarJogos"><input type="button" value="CRIE SEUS JOGOS" id="criar"></a>
+            </div>
+            
+            <div id="main-container">
+
+                <div id="maratona-container">
+                    <a href="/maratona"><img src="../imagens/icones/maratona_de_matematica_2023.png"></a>
+                </div>
+
+                <div id="pesquisa-container">
+                    <input type="text" id="pesquisar-input" placeholder="Procurar pelo jogo">
+                    <div><select id="genero" name="genero">
+                        <option>Gênero</option>
+                    </select></div>
+                    <img src="../imagens/icones/lupa.png">
+                </div>
+
+                <div id="jogos-container">
+                <% for (const jogo in jogos) { %>
+                    <div class="jogo">
+                        <a class="img-anchor" href="/<%=jogos[jogo].href%>"><img loading="lazy" src=<%=jogos[jogo].imagem %>></a>
+                        <div class="descricao-container">
+                            <a class="descricao-anchor" href="/<%=jogos[jogo].href%>">
+                                <div class="titulo line"><%= jogos[jogo].nome %></div>
+                                <div class="autor"><%= jogos[jogo].feito %></div></a>
+                            <% if (jogos[jogo].rank)  {%>
+                                <a class="rank" href="/ranks/<%= jogos[jogo].href %>"><img src="../imagens/icones/rank.png"></a>
+                            <% } %>
+                        </div>
+                    </div>                
+                <% }%>
+                </div>
+            </div>           
+    
+               
+        </main>
+
+        <%- include('templates/footer.html') %>
+        
+
+</body>
+
+</html>

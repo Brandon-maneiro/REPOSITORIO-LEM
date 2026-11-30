@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <%- include('../templates/head.html') %>
+</head>
+
+<body>
+    <%- include('../templates/header.html') %>
+
+        <main>
+
+            <div id="main-container">
+                <% for (const n of nonograms) {%>
+                <div class="tabela-container">
+                    <div class="titulo"><%= n.nome %></div>
+                    <table class="ranks-tabelas">                        
+                        <thead>
+                            <tr>
+                                <th>Nome</th><th>Vitorias</th><th>Erros</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% pontuacoes.forEach((p, i) => {%>
+                                <% if (p.jogoId == n.id) {%>                                
+                                    <tr>
+                                        <td><%= usuarios.find(o => o.id === p.usuarioId).nome %></td><td><%= p.pontuacao %></td><td><%= p.erros%></td>
+                                    </tr>  
+                                <% } %>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                    <div class="rodape"></div>
+                </div>
+                <% } %>
+                </div>
+            </div>
+
+        </main>
+
+        <%- include('../templates/footer.html') %>
+</body>
+
+</html>

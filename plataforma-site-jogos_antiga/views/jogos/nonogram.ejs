@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <%- include('../templates/head.html')%>
+        <link rel="stylesheet" href="../../css/nonogram.css">
+        <script src="../../scripts/jogos/nonogram.js" defer></script>
+</head>
+
+<body>
+    <%- include('../templates/header.html') %>
+
+        <main>
+
+            <div id="main-container">
+                <div id="nonogram-container">
+                    <div id="icones">
+                        <img src="../imagens/icones/lapis.png" id="lapis" class="selected">
+                        <img src="../imagens/icones/xis.png" id="xis">
+                    </div>
+                    <div id="erros">
+                        <div>X</div>
+                        <div>X</div>
+                        <div>X</div>
+                    </div>
+                    <div id="grid-sizes">
+                        <div><img src="../imagens/capas/nonogram/n5x5.jpg"><span>5X5</span></div>
+                        <div><img src="../imagens/capas/nonogram/n10x10.jpg"><span>10X10</span></div>
+                        <div><img src="../imagens/capas/nonogram/n15x15.jpg"><span>15X15</span></div>
+                    </div>
+                    <div id="tela-vitoria">
+                        <h2>Parabéns!</h2>
+                        <div>
+                            <div>
+                                <p>VITÓRIAS</p>
+                                <div id="vitorias">0</div>
+                            </div>
+                            <div>
+                                <p>ERROS</p>
+                                <div id="erros-num">0</div>
+                            </div>
+                        </div>
+                        <input value="Continuar" type="button" id="continuar-input">
+                        <input value="Salvar Pontuação" type="button" class="salvar-input">
+                    </div>
+                    <div id="tela-derrota">
+                        <h2>Foi quase!</h2>
+                        <div>
+                            <div>
+                                <p>VITÓRIAS</p>
+                                <div id="vitorias">0</div>
+                            </div>
+                            <div>
+                                <p>ERROS</p>
+                                <div id="erros-num">0</div>
+                            </div>
+                        </div>
+                        <input value="Tentar novamente" type="button" id="tentar-input">
+                        <input value="Salvar Pontuação" type="button" class="salvar-input">
+                    </div>
+                    <div id="grid">
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <%- include('../templates/footer.html') %>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>    
+    <%- include('templates/head.html')%>
+    <link href="../css/conta.css" rel="stylesheet">
+    <script src="../scripts/site/conta.js" defer></script>
+</head>
+<body>
+    <%- include('templates/header.html') %>
+    <main>
+        <div id='main-container'>
+        <form class="conta cadastro" method="post" action="/cadastroAction">
+            <div id="error-container" class="invisivel"><div id="fechar">X</div><div id="error-message"><%= errormessage %></div></div>            
+            <div id="topo">
+                <h3>Cadastrar</h3>
+            </div>
+            <div id="dados">
+                <label for="nome">Nome</label>
+                <input type="text" name="nome" id="nome">
+
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email">
+
+                <label for="senha">Senha</label>
+                <input type="password" name="senha" id="senha">
+
+                <label for="confirmar_senha">Confirmar Senha</label>
+                <input type="password" name="confirmar_senha" id="confirmar_senha">
+
+                <input type="submit" value="Cadastrar">
+            </div>
+            <div id="base">
+                <a href="/login">Já possuí uma conta? <div class="bold">Logar</div></a>
+            </div>
+        </form>
+    </div>        
+    </main>
+    <%- include('templates/footer.html') %>
+</body>
+</html>

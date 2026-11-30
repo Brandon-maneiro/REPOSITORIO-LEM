@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <%- include('../templates/head.html')%>
+    <script src="../../scripts/jogos/operacao2.js" defer></script>
+    <link href="../css/operacao.css" rel="stylesheet">    
+</head>
+<body>
+    
+    <%- include('../templates/header.html') %>
+
+    <main>
+
+        <div id="banner">
+            <div id="titulo">DESCUBRA A OPERAÇÃO</div>
+            <div id="texto">Utilize números e símbolos para resolver a operação</div>
+        </div>
+
+        <div id="operacao-container">
+            <div id="operacao-screen">
+                <div id="visor-div">
+                </div>
+                <div id="input-div">
+                    <input type="button" id="confirmar-button" value="Confirmar">
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <%- include('../templates/footer.html') %>
+</body>
+</html>

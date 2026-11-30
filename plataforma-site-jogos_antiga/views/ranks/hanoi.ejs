@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <%- include('../templates/head.html')%>
+</head>
+<body>
+        <%- include('../templates/header.html') %>
+
+        <main>
+
+            <div id="main-container">
+                <div class="tabela-container">
+                    <div class="titulo">Hanoi</div>
+                    <table class="ranks-tabelas">                        
+                        <thead>
+                            <tr>
+                                <th>Nº</th><th>Nome</th><th>Passos</th><th>Tempo</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <%
+                            pontuacoes.sort(function(a, b) {
+                                let keyA = a.tempo;
+                                let keyB = b.tempo;
+                                if (keyA < keyB) return -1;
+                                if (keyA > keyB) return 1;
+                                return 0;
+                            });
+                            %>
+                            <% pontuacoes.forEach((p, i) => { %>
+                            <tr>
+                                <td><%= i + 1 %></td>
+                                <td><%= usuarios.find(o => o.id === p.usuarioId).nome %></td>
+                                <td><%= p.pontuacao %></td>
+                                <td><%= p.tempo %></td>
+                            </tr>
+                            <% }) %>
+                        </tbody>                        
+                    </table>
+                    <div class="rodape"></div>
+                </div>
+            </div>
+
+        </main>
+
+        <%- include('../templates/footer.html') %>
+</body>
+</html>

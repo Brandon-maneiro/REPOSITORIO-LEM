@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <%- include('./templates/head.html')%>
+    <link rel="stylesheet" href="../css/maratona.css">
+</head>
+<body>
+        <%- include('./templates/header.html') %>
+
+        <main>
+            <div id="maratona-main-container">
+                <div class="titulo-etapa">1ª ETAPA</div>
+                <div class="tabelas a">
+                    <div class="titulo-tabela">Tabuada - 1 Minuto</div>
+                    <table>                        
+                        <thead>
+                            <th>Nº</th><th>Nome</th><th>Erros</th><th>Acertos</th>
+                        </thead>
+                        <tbody>
+                            <% let c = 0 %>
+                            <% data.forEach((d, i) => { %>
+                                <% if (d.jogoNome == 'tabuada' && d.jogoId == '1') { %>
+                                <% c++ %>
+                                <tr>
+                                    <td><%= c %></td>
+                                    <td><%= d.nome %></td>
+                                    <td><%= d.erros %></td>
+                                    <td><%= d.pontuacao %></td>
+                                </tr>
+                                <% } %>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                    <div class="rodape-tabela"></div>
+                </div>
+            
+                <div class="tabelas b">
+                    <div class="titulo-tabela">Questionário - Maratona de Matemática</div>
+                    <table>                        
+                        <thead>
+                            <th>Nº</th><th>Nome</th><th>Acertos</th>
+                        </thead>
+                        <tbody>
+                            <% c = 0 %>
+                            <% data.forEach((d, i) => { %>
+                                <% if (d.jogoNome == 'questionario' && d.jogoId == "27") { %>
+                                <% c++ %>
+                                <tr>
+                                    <td><%= c %></td>
+                                    <td><%= d.nome %></td>
+                                    <td><%= d.pontuacao %></td>
+                                </tr>
+                                <% } %>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                    <div class="rodape-tabela"></div>
+                </div>
+
+                <div class="tabelas c">
+                    <div class="titulo-tabela">Resultados 1ª Etapa</div>
+                    <table>                        
+                        <thead>
+                            <th>Nº</th><th>Nome</th><th>Tabuada</th><th>Questionário</th><th>Média Final</th>
+                        </thead>
+                        <tbody class="resultados">
+                        </tbody>
+                    </table>
+                    <div class="rodape-tabela"></div>
+                </div>
+
+                <div class="titulo-etapa">2ª ETAPA</div>
+
+                <div class="tabelas d">
+                    <div class="titulo-tabela">Caixas - Perguntas IFRS</div>
+                    <table>                        
+                        <thead>
+                            <th>Nº</th><th>Nome</th><th>Acertos</th>
+                        </thead>
+                        <tbody>
+                            <% c = 0 %>
+                            <% data.forEach((d, i) => { %>
+                                <% if (d.jogoNome == 'caixas' && d.jogoId == "1") { %>
+                                <% c++ %>
+                                <tr>
+                                    <td><%= c %></td>
+                                    <td><%= d.nome %></td>
+                                    <td><%= d.pontuacao %></td>
+                                </tr>
+                                <% } %>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                <div class="rodape-tabela"></div></div>
+
+                <div class="titulo-etapa">3ª ETAPA</div>
+                    
+                <% let mmObject = {} %>
+                <% data.forEach((d) => { %>
+                    <% if (d.jogoNome == 'maior-menor' && d.jogoId == "1") { %>
+                        <% if (mmObject[d.nome]) {%>
+                            <% mmObject[d.nome]++ %>
+                        <%} else {%>
+                            <% mmObject[d.nome] = 1 %>
+                        <%}%>
+                    <%}%>
+                <%})%>
+
+                <div class="tabelas d">
+                    <div class="titulo-tabela">Maior e Menor</div>
+                    <table>
+                        <thead>
+                            <th>Nº</th><th>Nome</th><th>Vitórias</th>
+                        </thead>
+                        <tbody>
+                            <% c = 0 %>
+                            <% for (const u in mmObject) {%>
+                                <% c++ %>
+                                <tr>
+                                    <td><%= c %></td>
+                                    <td><%= u %></td>
+                                    <td><%= mmObject[u] %></td>
+                                </tr>
+                            <% } %>
+                            
+                        </tbody>
+                    </table>
+                <div class="rodape-tabela"></div></div>
+            </div>
+
+        </main>
+
+        <%- include('./templates/footer.html') %>
+        <script>const test = '<%- JSON.stringify(data) %>';</script>
+        <script src="../scripts/site/maratona.js"></script>
+</body>
+</html>

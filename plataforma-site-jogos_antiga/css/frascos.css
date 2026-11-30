@@ -1,0 +1,189 @@
+#frascos-container {
+    width: 55rem;
+    height: 35rem;
+    padding: 2% 12%;
+    background-color: darkslategrey;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: space-evenly;
+    gap: 8%;
+    & .frasco {        
+        width: 2.8rem;
+        aspect-ratio: 1/3.2;
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        align-items: center;
+        padding-bottom: 2%;
+        gap: 1%;
+        border: 0.3vmin solid white;
+        border-top: none;
+        border-bottom-right-radius: 1.5rem;
+        border-bottom-left-radius: 1.5rem;
+        background-color: rgba(255, 255, 255, 8%);
+        position: relative;
+        transition: all 0.3s;
+        &:hover {
+            cursor: pointer;
+            border-color: yellow;
+            &::before {
+                border-color: yellow;
+            }
+        }
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 120%;
+            transform: translateY(-100%);
+            height: 3%;
+            background-color: rgba(255, 255, 255, 8%);
+            border: 0.3vmin solid white;
+            border-radius: 1vmin;
+        }
+        & .bola {
+            width: 75%;
+            aspect-ratio: 1/1;
+            border-radius: 100%;
+            transition: all 0.3s ease;
+        }
+        & .selecionado {
+            position: absolute;
+            transition: all 0.3s ease;
+            top: 0;
+            transform: translateY(-150%);
+        }
+    }
+    & .nivel {
+        display: flex;
+        position: absolute;
+        bottom: 5%;
+        right: 0;
+        left: 0;
+        margin: auto;
+        text-align: center;
+        justify-content: center;
+        & input::-webkit-inner-spin-button, input::-webkit-outer-spin-button {
+            appearance: none;
+            margin: 0;
+        }
+        & input, .atual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: white;
+            border: none;
+            width: 3%;
+            aspect-ratio: 1/1;
+        }
+        & input:hover {
+            cursor: pointer;
+        }
+        & .mais {
+            background-color: aquamarine;
+        }
+        & .menos {
+            background-color: crimson;
+        }
+        & .iniciar {
+            position: absolute;
+            width: 9%;            
+            aspect-ratio: 4/1;
+            transform: translateY(132%);
+            background-color: var(--terciary-color);
+            color: white;
+            font-weight: bolder;
+            text-transform: uppercase;
+        }
+    }
+    & .vitoria-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 60%);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 3;
+        & .tela-vitoria {
+            text-transform: uppercase;
+            color: white;
+            font-size: 2rem;
+            font-weight: bolder;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15%;
+            width: 30%;
+            aspect-ratio: 5/4;
+            border-radius: 2vmin;
+            background-color: cadetblue;            
+            & .botoes {
+                display: flex;
+                gap: 25%;
+                justify-content: space-evenly;
+                user-select: none;
+                & img {
+                    -webkit-user-drag: none;
+                    overflow: visible;
+                    width: 2.5rem;
+                    aspect-ratio: 1/1;
+                    background-color: white;
+                    background-size: cover;
+                    border: 0.2vmin solid black;
+                    padding: 15%;
+                    border-radius: 50%;
+                    box-shadow: 0px 3px black;
+                    &:hover {
+                        cursor: pointer;
+                        box-shadow: 0px 1px black;
+                        background-color: aquamarine;
+                        transform: translateY(2px);
+                    }
+                }
+            }
+        }        
+    }
+}
+
+.vermelho {
+    background-image: radial-gradient(circle at 30% 30%,  rgb(255, 30, 30) 30%, rgb(146, 23, 23) 60%);
+}
+
+.lima {
+    background-image: radial-gradient(circle at 30% 30%,  rgb(153, 255, 0) 30%, rgb(103, 172, 0) 60%);
+}
+
+.verde {
+    background-image: radial-gradient(circle at 30% 30%,  rgb(0, 163, 27) 30%, rgb(0, 117, 20) 60%);
+}
+
+.roxo {
+    background-image: radial-gradient(circle at 30% 30%,  slateblue 30%, darkslateblue 60%);
+}
+
+.ciano {
+    background-image: radial-gradient(circle at 30% 30%,  cyan 30%, darkcyan 60%);
+}
+
+.azul {
+    background-image: radial-gradient(circle at 30% 30%,  rgb(20, 55, 255) 30%, rgb(17, 41, 173) 60%);
+}
+
+.amarelo {
+    background-image: radial-gradient(circle at 30% 30%,  yellow 30%, rgb(165, 165, 0) 60%);
+}
+
+.laranja {
+    background-image: radial-gradient(circle at 30% 30%, rgb(255, 145, 0) 30%, rgb(182, 100, 0) 60%);
+}
+
+.rosa {
+    background-image: radial-gradient(circle at 30% 30%, orchid 30%, darkorchid 60%);
+}
+

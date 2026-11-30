@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <%- include('../templates/head.html') %>
+</head>
+
+<body>
+    <%- include('../templates/header.html') %>
+
+        <main>
+
+            <div id="main-container">
+                <% tabuadas.forEach(t => { %>
+
+                    <div class="tabela-container">
+                        <div class="titulo"><%= t.desafio %></div>
+                        <table class="ranks-tabelas">                            
+                            <thead>
+                                <th>Nº</th><th>Nome</th><% if (!t.desafio.toLowerCase().includes('acerto')) { %><th>Acertos</th><% } %><% if (!t.desafio.toLowerCase().includes('erro')) { %><th>Erros</th><% } %><% if (!t.desafio.toLowerCase().includes('minuto')) { %><th>Tempo</th> <% } %>
+                            </thead>                            
+                            <tbody>
+                            <% let c = 1 %>
+                            <% pontuacoes.forEach(p => { %>
+                                <% if (p.jogoId == t.id) {%>
+                                <tr>
+                                    <td><%= c %></td>
+                                    <td><%= p.nome %></td>
+                                    <% if (!t.desafio.toLowerCase().includes('acerto')) { %><td><%= p.pontuacao %></td><% } %>
+                                    <% if (!t.desafio.toLowerCase().includes('erro')) { %><td><%= p.erros %></td><% } %>
+                                    
+                                    <% if (!t.desafio.toLowerCase().includes('minuto')) { %><td><%= p.tempo %></td> <% } %>
+                                </tr>                                
+                                <% c++ %>
+                                <% } %>
+                            <% }) %>
+                            </tbody>
+                        </table>
+                        <div class="rodape"></div>
+                    </div>
+
+                <% }) %>
+            </div>
+
+        </main>
+
+        <%- include('../templates/footer.html') %>
+</body>
+
+</html>

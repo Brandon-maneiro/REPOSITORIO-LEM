@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <%- include('../templates/head.html')%>
+</head>
+<body>
+        <%- include('../templates/header.html') %>
+
+        <main>
+
+            <div id="main-container">
+                <div class="tabela-container">
+                    <div class="titulo">2048</div>
+                    <table class="ranks-tabelas">
+
+                        <thead>
+                            <tr>
+                                <th>Nº</th><th>Nome</th><th>Movimentos</th><th>Pontuação</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <% pontuacoes.forEach((p, index) => {%>
+                            <tr>
+                                <td><%= index + 1 %></td>
+                                <td><%= usuarios.find(o => o.id === p.usuarioId).nome %></td>
+                                <td><%= p.total %></td>
+                                <td><%= p.pontuacao %></td>
+                            </tr>
+                            <% }) %>
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+
+        </main>
+
+        <%- include('../templates/footer.html') %>
+</body>
+</html>
